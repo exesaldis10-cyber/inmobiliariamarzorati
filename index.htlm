@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inmobiliaria Garzón - Tu Hogar Ideal en Montevideo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1f2937', // Gray dark
+                        secondary: '#374151', // Gray
+                        accent: '#f3f4f6' // Light gray
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-bg { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'); background-size: cover; background-position: center; }
+        .property-card img { transition: transform 0.3s; }
+        .property-card:hover img { transform: scale(1.05); }
+        .glass { backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-accent">Inmobiliaria Garzón</a>
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#inicio" class="hover:text-accent transition">Inicio</a></li>
+                <li><a href="#servicios" class="hover:text-accent transition">Servicios</a></li>
+                <li><a href="#portafolio" class="hover:text-accent transition">Propiedades</a></li>
+                <li><a href="#equipo" class="hover:text-accent transition">Equipo</a></li>
+                <li><a href="#ubicacion" class="hover:text-accent transition">Ubicación</a></li>
+                <li><a href="#contacto" class="hover:text-accent transition">Contacto</a></li>
+            </ul>
+            <a href="https://wa.me/59899123456?text=Hola%20quiero%20info%20de%20propiedades" class="bg-green-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-green-600 transition">
+                <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+            </a>
+            <button class="md:hidden" onclick="toggleMenu()">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-black/90 py-4">
+            <!-- Mobile menu items -->
+        </div>
+    </nav>
+
+    <!-- Hero - Inicio eye-catching -->
+    <section id="inicio" class="hero-bg h-screen flex items-center justify-center text-center pt-20">
+        <div class="glass bg-black/30 p-12 rounded-3xl max-w-4xl mx-auto" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">Encuentra <span class="text-accent">Tu Hogar</span> Ideal</h1>
+            <p class="text-xl md:text-2xl mb-12">Alquileres y ventas de propiedades premium en Montevideo. Confía en expertos con años de experiencia.</p>
+            <div class="space-x-4">
+                <a href="#portafolio" class="bg-accent text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-300 transition">Ver Propiedades</a>
+                <a href="#contacto" class="border-2 border-accent text-accent px-8 py-4 rounded-full font-bold text-lg hover:bg-accent hover:text-black transition">Contactanos Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios - A qué nos dedicamos -->
+    <section id="servicios" class="py-32 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto px-6 text-center" data-aos="fade-up">
+            <h2 class="text-5xl font-bold mb-16">¿A Qué Nos Dedicamos?</h2>
+            <p class="text-xl mb-20 max-w-3xl mx-auto">En Inmobiliaria Garzón nos especializamos en alquileres y ventas de propiedades residenciales y comerciales. Con más de 15 años en el mercado, garantizamos transparencia, asesoramiento personalizado y las mejores oportunidades. Tus sueños inmobiliarios están seguros con nosotros.</p>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="p-8 bg-gray-800 rounded-2xl hover:scale-105 transition" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-home text-5xl text-accent mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4">Ventas</h3>
+                    <p>Casas, departamentos y terrenos al mejor precio.</p>
+                </div>
+                <div class="p-8 bg-gray-800 rounded-2xl hover:scale-105 transition" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-key text-5xl text-accent mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4">Alquileres</h3>
+                    <p>Opciones flexibles para todos los presupuestos.</p>
+                </div>
+                <div class="p-8 bg-gray-800 rounded-2xl hover:scale-105 transition" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-handshake text-5xl text-accent mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4">Asesoramiento</h3>
+                    <p>Gestión completa y legal impecable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipo - Fotos de dueños -->
+    <section id="equipo" class="py-32 bg-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-16" data-aos="fade-up">Nuestro Equipo</h2>
+            <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <div class="p-8" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Juan Pérez" class="w-64 h-64 rounded-full mx-auto mb-6 object-cover shadow-2xl">
+                    <h3 class="text-3xl font-bold mb-4">Juan Pérez</h3>
+                    <p class="text-xl">Dueño y Fundador - 20 años de experiencia</p>
+                </div>
+                <div class="p-8" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="María López" class="w-64 h-64 rounded-full mx-auto mb-6 object-cover shadow-2xl">
+                    <h3 class="text-3xl font-bold mb-4">María López</h3>
+                    <p class="text-xl">Socia Gerente - Especialista en Ventas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portafolio -->
+    <section id="portafolio" class="py-32 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16" data-aos="fade-up">Nuestro Portafolio</h2>
+            <!-- Tabs -->
+            <div class="flex justify-center mb-12">
+                <button onclick="showTab('alquiler')" class="tab-btn bg-accent text-black px-12 py-4 rounded-full font-bold mx-4 active">Alquileres</button>
+                <button onclick="showTab('venta')" class="tab-btn bg-gray-700 text-white px-12 py-4 rounded-full font-bold mx-4">Ventas</button>
+            </div>
+            <!-- Alquileres -->
+            <div id="alquiler" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Ejemplo Propiedad Alquiler - DUPLICA ESTA SECCIÓN PARA AGREGAR MÁS -->
+                <div class="property-card bg-gray-800 rounded-3xl overflow-hidden hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Depto Pocitos" class="w-full h-64 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Depto 2 Hab - Pocitos</h3>
+                        <div class="text-accent text-3xl font-bold mb-4">$ 25.000 / mes</div>
+                        <ul class="mb-6 space-y-2">
+                            <li><i class="fas fa-bed mr-2"></i>2 Habitaciones</li>
+                            <li><i class="fas fa-bath mr-2"></i>1 Baño</li>
+                            <li><i class="fas fa-car mr-2"></i>Garage</li>
+                            <li><i class="fas fa-expand-arrows-alt mr-2"></i>70 m²</li>
+                        </ul>
+                        <p class="mb-6">Hermoso departamento totalmente amoblado en zona premium. Vista al mar, amenities, cerca de playas y shoppings. Ideal para familias jóvenes.</p>
+                        <a href="https://wa.me/59899123456?text=Hola%20interesado%20en%20Depto%20Pocitos" class="w-full block bg-green-500 text-white py-4 rounded-xl text-center font-bold hover:bg-green-600 transition">
+                            <i class="fab fa-whatsapp mr-2"></i>Contactar
+                        </a>
+                    </div>
+                </div>
+                <!-- Duplica la tarjeta anterior aquí para más alquileres -->
+                <div class="property-card bg-gray-800 rounded-3xl overflow-hidden hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Casa Carrasco" class="w-full h-64 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Casa 3 Hab - Carrasco</h3>
+                        <div class="text-accent text-3xl font-bold mb-4">$ 45.000 / mes</div>
+                        <ul class="mb-6 space-y-2">
+                            <li><i class="fas fa-bed mr-2"></i>3 Habitaciones</li>
+                            <li><i class="fas fa-bath mr-2"></i>2 Baños</li>
+                            <li><i class="fas fa-car mr-2"></i>2 Garages</li>
+                            <li><i class="fas fa-expand-arrows-alt mr-2"></i>150 m²</li>
+                        </ul>
+                        <p class="mb-6">Casa moderna con jardín, pileta y quincho. Barrio exclusivo, seguridad 24hs. Perfecta para vivir con comodidad.</p>
+                        <a href="https://wa.me/59899123456?text=Hola%20interesado%20en%20Casa%20Carrasco" class="w-full block bg-green-500 text-white py-4 rounded-xl text-center font-bold hover:bg-green-600 transition">
+                            <i class="fab fa-whatsapp mr-2"></i>Contactar
+                        </a>
+                    </div>
+                </div>
+                <!-- Agrega más... -->
+            </div>
+            <!-- Ventas -->
+            <div id="venta" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 hidden">
+                <div class="property-card bg-gray-800 rounded-3xl overflow-hidden hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="PH Centro" class="w-full h-64 object-cover">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">PH 1 Hab - Centro</h3>
+                        <div class="text-accent text-3xl font-bold mb-4">U$S 120.000</div>
+                        <ul class="mb-6 space-y-2">
+                            <li><i class="fas fa-bed mr-2"></i>1 Habitación</li>
+                            <li><i class="fas fa-bath mr-2"></i>1 Baño</li>
+                            <li><i class="fas fa-expand-arrows-alt mr-2"></i>50 m²</li>
+                        </ul>
+                        <p class="mb-6">PH luminoso y renovado en pleno centro. Ideal inversión o primera vivienda. Financiación disponible.</p>
+                        <a href="https://wa.me/59899123456?text=Hola%20interesado%20en%20PH%20Centro" class="w-full block bg-green-500 text-white py-4 rounded-xl text-center font-bold hover:bg-green-600 transition">
+                            <i class="fab fa-whatsapp mr-2"></i>Contactar
+                        </a>
+                    </div>
+                </div>
+                <!-- Duplica para más ventas -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section id="ubicacion" class="py-32 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16" data-aos="fade-up">Nuestra Ubicación</h2>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3280.057!2d-56.164!3d-34.904!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a2e9c8f4b0b0b1%3A0x0!2sAgust%C3%ADn%20Garz%C3%B3n%204004%2C%2011300%20Montevideo%2C%20Uruguay!5e0!3m2!1ses!2suy!4v1730234567890!5m2!1ses!2suy" width="100%" height="400" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy"></iframe>
+                    <div class="mt-8 p-8 bg-gray-900 rounded-2xl">
+                        <h3 class="text-2xl font-bold mb-4">Agustín Garzón 4004, Montevideo</h3>
+                        <p><i class="fas fa-phone mr-2"></i><a href="tel:+59899123456" class="hover:text-accent">+598 99 123 456</a></p>
+                        <p><i class="fas fa-envelope mr-2"></i><a href="mailto:contacto@inmobiliariagarzon.com" class="hover:text-accent">contacto@inmobiliariagarzon.com</a></p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-3xl font-bold mb-8">¡Visítanos Hoy!</h3>
+                    <p class="text-xl mb-8">Estamos en el corazón de Montevideo, listos para atenderte personalmente.</p>
+                    <a href="https://wa.me/59899123456?text=Hola%20quiero%20visitar%20la%20oficina" class="bg-green-500 text-white px-8 py-4 rounded-full font-bold hover:bg-green-600">
+                        <i class="fab fa-whatsapp mr-2"></i>Pedir Cita
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Rápido -->
+    <section id="contacto" class="py-32 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-16" data-aos="fade-up">¡Contactate Ahora!</h2>
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-16">
+                <a href="https://wa.me/59899123456?text=Hola%20de%20la%20web%2C%20quiero%20info" class="bg-green-500 p-12 rounded-3xl hover:scale-105 transition">
+                    <i class="fab fa-whatsapp text-5xl mb-6 block"></i>
+                    <h3 class="text-2xl font-bold">WhatsApp</h3>
+                    <p>Respuesta en minutos</p>
+                </a>
+                <a href="tel:+59899123456" class="bg-blue-600 p-12 rounded-3xl hover:scale-105 transition">
+                    <i class="fas fa-phone text-5xl mb-6 block"></i>
+                    <h3 class="text-2xl font-bold">Llamada</h3>
+                    <p>Inmediata</p>
+                </a>
+                <a href="mailto:contacto@inmobiliariagarzon.com" class="bg-purple-600 p-12 rounded-3xl hover:scale-105 transition">
+                    <i class="fas fa-envelope text-5xl mb-6 block"></i>
+                    <h3 class="text-2xl font-bold">Email</h3>
+                    <p>Consulta detallada</p>
+                </a>
+            </div>
+            <!-- Formulario (usa Formspree: regístrate en formspree.io gratis y reemplaza el action) -->
+            <form action="https://formspree.io/f/TU_ID_AQUI" method="POST" class="max-w-lg mx-auto" data-aos="fade-up">
+                <input type="text" name="nombre" placeholder="Tu Nombre" class="w-full p-4 bg-gray-800 rounded-xl mb-4 text-white" required>
+                <input type="email" name="email" placeholder="Tu Email" class="w-full p-4 bg-gray-800 rounded-xl mb-4 text-white" required>
+                <input type="tel" name="telefono" placeholder="Tu Teléfono" class="w-full p-4 bg-gray-800 rounded-xl mb-4 text-white">
+                <textarea name="mensaje" placeholder="Tu Mensaje" rows="5" class="w-full p-4 bg-gray-800 rounded-xl mb-4 text-white"></textarea>
+                <button type="submit" class="w-full bg-accent text-black py-4 rounded-xl font-bold text-lg hover:bg-gray-300 transition">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 text-center">
+        <p>&copy; 2025 Inmobiliaria Garzón. Todos los derechos reservados. | Agustín Garzón 4004, Montevideo.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000 });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Tabs
+        function showTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('bg-accent', 'text-black'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.add('bg-gray-700', 'text-white'));
+            event.target.classList.add('bg-accent', 'text-black');
+            document.querySelectorAll('#portafolio > div:not(#portafolio h2)').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tab).classList.remove('hidden');
+        }
+
+        // Mobile menu (simple)
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
